@@ -35,7 +35,7 @@ Modules, as built in-house:
 - **Feature modules** (several are beta): barcode, face, OCR, document scan, photo editing and filters, on-device ML runtime, and camera permission wrapper.
 - **Biometric and identity modules** (beta): camera-based vitals and liveness / identity matching. These are not medical or certified identity products.
 
-Interested in evaluating or licensing it for your app? Email [datacenter111@gmail.com](mailto:datacenter111@gmail.com) with your platform, use case and timeline. Licensing terms are agreed per project.
+Questions about the SDK: [datacenter111@gmail.com](mailto:datacenter111@gmail.com).
 
 ## LAM: film camera app
 
@@ -45,7 +45,7 @@ LAM is BrewKits' camera app for iPhone and Android, built on the SDK above.
 
 ## Contact and security
 
-- General questions and licensing: [datacenter111@gmail.com](mailto:datacenter111@gmail.com)
+- General questions: [datacenter111@gmail.com](mailto:datacenter111@gmail.com)
 - Security reports: see [brewkits.dev/security](https://brewkits.dev/security). Please do not open public issues for vulnerabilities.
 
 <div align="center"><sub>&copy; 2026 BrewKits. Each open-source repository carries its own license.</sub></div>
