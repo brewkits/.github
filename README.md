@@ -1,132 +1,101 @@
 <div align="center">
 
-  <img src="https://raw.githubusercontent.com/brewkits/.github/main/assets/brewkits-banner-dark.png" alt="BrewKits — Industrial-Grade Mobile Infrastructure" width="100%" />
+<a href="https://brewkits.dev">
+  <img src="https://raw.githubusercontent.com/brewkits/.github/main/assets/hero-brewkits.svg" alt="BrewKits — Industrial-Grade Mobile Infrastructure & Zero-Copy Vision Engines" width="100%" />
+</a>
 
-  <br />
+<br />
 
-  # BrewKits
+[![Website](https://img.shields.io/badge/brewkits.dev-Portal-111827?style=flat-square)](https://brewkits.dev)
+[![Library Catalog](https://img.shields.io/badge/Catalog-Open--Source_Libraries-4F46E5?style=flat-square)](https://brewkits.dev/libraries)
+[![LAM Film Camera](https://img.shields.io/badge/Flagship_App-LAM_Film_Camera-B45309?style=flat-square)](https://brewkits.dev/lam/)
+[![License](https://img.shields.io/badge/Licenses-Apache_2.0_%7C_MIT-059669?style=flat-square)](https://brewkits.dev/about)
+[![Security](https://img.shields.io/badge/Security-Disclosure_Policy-1F2937?style=flat-square)](https://brewkits.dev/security)
 
-  **Industrial-Grade Mobile Infrastructure & Zero-Copy Vision Engines**
-
-  *Kotlin Multiplatform &bull; Native Android / iOS &bull; Flutter &bull; High-Throughput Media Pipelines*
-
-  <br />
-
-  [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin_Multiplatform-2.0+-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-  [![Android Native](https://img.shields.io/badge/Android-Camera2_%2F_Vulkan-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
-  [![iOS Native](https://img.shields.io/badge/iOS-AVFoundation_%2F_Metal-000000?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com)
-  [![Flutter](https://img.shields.io/badge/Flutter-Cross_Platform-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-  [![License](https://img.shields.io/badge/License-Apache_2.0_%2F_MIT-F59E0B?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
-
-  <br />
-
-  > *"Don't just wrap the camera. Own the memory."*
+[Website](https://brewkits.dev) &nbsp;·&nbsp; [Library Catalog](https://brewkits.dev/libraries) &nbsp;·&nbsp; [LAM Film Camera](https://brewkits.dev/lam/) &nbsp;·&nbsp; [Engineering Blog](https://brewkits.dev/blog) &nbsp;·&nbsp; [Security](https://brewkits.dev/security) &nbsp;·&nbsp; [datacenter111@gmail.com](mailto:datacenter111@gmail.com)
 
 </div>
 
 ---
 
-## Engineering Manifesto
+## Engineering Philosophy
 
-At **BrewKits**, we build mission-critical mobile infrastructure. We reject fragile abstraction wrappers, unbounded memory allocations, and inefficient platform-channel roundtrips.
+> *"Don't just wrap the platform. Own the memory and the lifecycle."*
 
-Every engine in our ecosystem is governed by three industrial rules:
-1. **Zero-Copy Memory Pipelines:** We eliminate CPU-side memory duplication. Physical buffer pointers (`NativeBuffer`, DMA, `SurfaceTexture`, `CVPixelBuffer`) route directly into reactive GPU render layers and ML inferencing engines.
-2. **Deterministic Lifecycle & Concurrency:** Concurrency is strictly bounded with scoped mutexes (`withLock`), atomic operations (`compareAndSet`), and lifecycle-safe cleanup to guarantee zero memory leaks and crash immunity across configuration changes.
-3. **Validated in Commercial Production:** We don't publish theoretical code. Our libraries are battle-tested in commercial apps shipping on the Apple App Store and Google Play Store.
+BrewKits builds mobile infrastructure and imaging engines around the production failure modes that thin wrappers overlook: OS process termination, opportunistic background execution budgets, configuration-change blind spots, static privacy binary scanners, and redundant CPU-to-GPU buffer copies.
+
+- **Zero-Copy Hardware Pipelines** — Direct native buffer routing (`HardwareBuffer`, `SurfaceTexture`, `CVPixelBuffer`) into Vulkan/Metal shaders and ML analyzers without CPU `memcpy` overhead.
+- **Deterministic Lifecycle & Concurrency** — ViewModel-first APIs, scoped mutex locking, explicit `Executed` vs. `Dropped` contracts, `WeakReference` registries, and persisted step recovery across process death.
+- **Proven in Commercial Production** — Every library and architectural pattern is validated on physical devices and shipped inside commercial applications on the App Store and Google Play.
 
 ---
 
-## Architectural Blueprint
+## Open-Source Ecosystem
 
+All packages are published under permissive licenses (`Apache-2.0` or `MIT`) on **Maven Central** (`dev.brewkits`) and **pub.dev**. Full target matrices and installation guides: **[brewkits.dev/libraries](https://brewkits.dev/libraries)**.
+
+### Kotlin Multiplatform
+
+| Project | Release | Targets | Architectural Essence |
+| :--- | :---: | :--- | :--- |
+| [**kmpworkmanager**](https://github.com/brewkits/kmpworkmanager) | [![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/kmpworkmanager?style=flat-square&label=&color=4F46E5)](https://central.sonatype.com/artifact/dev.brewkits/kmpworkmanager) | Android · iOS | Unified background job scheduler over Android `WorkManager` & iOS `BGTaskScheduler` — one-off, periodic, exact, and step-persisted task chains with KSP codegen, zero-Ktor core, and optional Ktor 3 HTTP workers |
+| [**Grant**](https://github.com/brewkits/Grant) | [![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/grant-core?style=flat-square&label=&color=4F46E5)](https://central.sonatype.com/artifact/dev.brewkits/grant-core) | Android · iOS · JS · Wasm · JVM | ViewModel-first permission engine — zero Activity/Fragment bindings, Android process-death recovery, iOS `Info.plist` crash guard, opt-in per-permission iOS framework isolation (zero phantom plist keys), and Compose Material 3 dialogs |
+| [**KRelay**](https://github.com/brewkits/KRelay) | [![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/krelay?style=flat-square&label=&color=4F46E5)](https://central.sonatype.com/artifact/dev.brewkits/krelay) | Android · iOS · JVM · WasmJs | Type-safe UI command & native interop bridge (`StoreKit`, Play Core, Biometrics, Navigation, Toasts) — `WeakReference` leak-free registry, rotation-safe sticky priority queue, and scoped multi-module isolation |
+| [**kmp-enterprise-template**](https://github.com/brewkits/kmp-enterprise-template) | [![OpenSSF](https://img.shields.io/ossf-scorecard/github.com/brewkits/kmp-enterprise-template?style=flat-square&label=scorecard)](https://scorecard.dev/viewer/?uri=github.com/brewkits/kmp-enterprise-template) | Android · iOS | Modular Compose Multiplatform starter architecture — enforced `api`/`impl` module boundaries, Sequential MVI, hardened Ktor (token refresh, circuit breaker, cert pinning), SQLCipher, hardware-backed biometric app lock, and chaos/X-ray inspector |
+
+### Flutter & Dart
+
+| Project | Release | Targets | Architectural Essence |
+| :--- | :---: | :--- | :--- |
+| [**hyper_render**](https://github.com/brewkits/hyper_render) | [![pub.dev](https://img.shields.io/pub/v/hyper_render?style=flat-square&label=&color=02569B)](https://pub.dev/packages/hyper_render) | Android · iOS · Web · Desktop | Single-`RenderObject` layout engine for HTML, Markdown, and Quill Delta — CSS `float`, flexbox, grid, W3C tables, CJK Ruby/furigana, crash-free selection, real-time AI/LLM token streaming, XSS-safe defaults, and 1-line `flutter_html` migration |
+| [**native_workmanager**](https://github.com/brewkits/native_workmanager) | [![pub.dev](https://img.shields.io/pub/v/native_workmanager?style=flat-square&label=&color=02569B)](https://pub.dev/packages/native_workmanager) | Android · iOS | Zero-Flutter-Engine background task scheduler — 25+ native Kotlin & Swift workers (resumable HTTP, EXIF image processing, AES-256-GCM crypto, PDF, files), TLS certificate pinning, and SQLite-backed task chains |
+| [**flutter_debounce_throttle**](https://github.com/brewkits/flutter_debounce_throttle) | [![pub.dev](https://img.shields.io/pub/v/flutter_debounce_throttle?style=flat-square&label=&color=02569B)](https://pub.dev/packages/flutter_debounce_throttle) | Flutter · Pure Dart · Server | Lifecycle-safe debounce, throttle, Token Bucket rate limiting, batching, and 4-mode async concurrency control — explicit `Executed`/`Dropped` results, `flutter_hooks` & `riverpod` bindings, pure-Dart `dart_debounce_throttle`, and Redis distributed store |
+
+---
+
+## Commercial Vision SDK — KMP-VisionX
+
+**KMP-VisionX** is BrewKits' proprietary camera and real-time computer vision engine for Kotlin Multiplatform. Its source is private and powers our commercial imaging products.
+
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│                       COMPOSE MULTIPLATFORM STUDIO                       │
+│         Shared Tactile Controls  ·  Live Scopes  ·  Design Tokens        │
+├──────────────────────────────────────────────────────────────────────────┤
+│                   KMP-VISIONX & ZEROCOPY NATIVE BRIDGE                   │
+│      Direct DMA Buffer Pointers  ·  Atomic Ref Counting  ·  0 Memcpy     │
+├────────────────────────────────────┬─────────────────────────────────────┤
+│           ANDROID ENGINE           │             APPLE ENGINE            │
+│    Camera2 / HardwareBuffer / GPU  │    AVFoundation / CVPixelBuffer /   │
+│         OpenGL ES & Vulkan         │            Metal Shaders            │
+└────────────────────────────────────┴─────────────────────────────────────┘
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        COMPOSE MULTIPLATFORM UI                         │
-│       Shared Tactile Controls  •  Design Tokens  •  Dynamic Layouts    │
-├────────────────────────────────────────────────────────────────────────┤
-│                  VISIONX HYPERFLOW ENGINE™ (ZERO-COPY)                 │
-│     Direct DMA Buffer Pointers  •  Atomic Ref Counting  •  No Memcpy   │
-├───────────────────────────────────┬────────────────────────────────────┤
-│          ANDROID ENGINE           │             APPLE ENGINE           │
-│   Camera2 / CameraX + Vulkan      │   AVFoundation + Metal Viewport    │
-└───────────────────────────────────┴────────────────────────────────────┘
-```
+
+- **Core Imaging Pipeline (`kmp-visionx` & `kmp-zerocopy`)** — Manual ISO, shutter speed, focus peaking, zebras, real-time 3D LUT color grading, halation, grain synthesis, and on-device skin-tone segmentation.
+- **Vision & Document Modules** — Barcode scanning, OCR, document detection, photo darkroom grading, and on-device ML runtime integration.
+- **Commercial Licensing:** [datacenter111@gmail.com](mailto:datacenter111@gmail.com).
 
 ---
 
-## Core Ecosystem
+## Commercial Flagship — LAM · Film Camera
 
-#### 1. High-Performance Vision & Graphics Engines
-High-throughput camera, rendering, and zero-copy data pipelines eliminating the cross-platform framework tax.
+**LAM** is an analog film camera and darkroom application for iPhone and Android built on **KMP-VisionX** — featuring **17 camera bodies**, **31 film stocks**, real-time **True Skin** color preservation, and full localization across **28 languages**.
 
-| Repository | Platform | Architecture & Technical Highlights |
-| :--- | :--- | :--- |
-| **`kmp-visionx`** *(Commercial SDK · [brewkits.dev](https://brewkits.dev))* | KMP (Android, iOS) | **VisionX HyperFlow Engine™**: Dual native camera pipelines (Camera2 / AVFoundation) unified under Compose Multiplatform with manual ISO, shutter, tactile dials, and 60 FPS real-time processing. |
-| **`kmp-zerocopy`** *(Commercial SDK · [brewkits.dev](https://brewkits.dev))* | KMP & C++ / JNI | **Direct Hardware Buffer Bridge**: Direct DMA pointer mapping (`NativeBuffer`), sub-microsecond frame access, and zero CPU `memcpy` to keep memory bandwidth at ~0 MB/s CPU under continuous ML load. |
-| **[`hyper_render`](https://github.com/brewkits/hyper_render)** | Flutter & Dart | **Single-RenderObject Layout Engine**: Renders HTML, Markdown, and Quill Delta in one `RenderObject`. CSS float, flexbox, grid, CJK Ruby/furigana, crash-free selection, real-time AI/LLM token streaming, XSS-safe defaults, and 1-line `flutter_html` migration. |
-
-#### 2. OS Scheduling & Background Execution
-Industrial background task runners adhering to modern Android WorkManager & iOS BGTaskScheduler OS execution constraints.
-
-| Repository | Platform | Architecture & Technical Highlights |
-| :--- | :--- | :--- |
-| **[`native_workmanager`](https://github.com/brewkits/native_workmanager)** | Flutter | **Zero-Overhead Background Task Chains**: Harnesses pure Kotlin `CoroutineWorker` on Android and Swift `BGProcessingTask` on iOS with zero Dart VM boot latency for unchained performance. |
-| **[`kmpworkmanager`](https://github.com/brewkits/kmpworkmanager)** | Kotlin Multiplatform | **Unified Multiplatform Job Scheduler**: Orchestrates one-off, periodic, exact, and crash-resilient task chains across Android `WorkManager` & iOS `BGTaskScheduler` with KSP codegen, zero-Ktor core, and optional Ktor 3 HTTP workers. |
-
-#### 3. Enterprise Infrastructure & Reliability
-Deterministic state synchronization, multiplatform permissions, and high-frequency event routing.
-
-| Repository | Platform | Architecture & Technical Highlights |
-| :--- | :--- | :--- |
-| **[`Grant`](https://github.com/brewkits/Grant)** | KMP (Android, iOS, Web/Wasm) | **ViewModel-First Permissions**: Type-safe permission orchestration with zero Activity/Fragment bindings, process-death recovery, iOS `Info.plist` crash guard, opt-in iOS framework isolation (zero phantom plist keys), and Compose Material 3 dialogs. |
-| **[`KRelay`](https://github.com/brewkits/KRelay)** | KMP (Android, iOS, JVM, Wasm) | **Rotation-Safe Native Interop Relay**: Dispatches UI commands (Toasts, Navigation, Biometrics, StoreKit) from shared ViewModels via a WeakReference registry and sticky priority queue — zero memory leaks, zero dependencies. |
-| **[`flutter_debounce_throttle`](https://github.com/brewkits/flutter_debounce_throttle)** | Flutter & Dart | **Honest Traffic & Concurrency Limiter**: Lifecycle-safe debounce, throttle, Token Bucket rate limiting, and async concurrency control with explicit `Executed`/`Dropped` results, Hooks & Riverpod packages, Redis server store, and 570+ verified tests. |
-| **[`kmp-enterprise-template`](https://github.com/brewkits/kmp-enterprise-template)** | KMP (Android & iOS) | **Modular KMP Starter Architecture**: Shared Compose UI, enforced `api`/`impl` module boundaries, MVI, hardened Ktor (token refresh, circuit breaker, cert pinning), SQLCipher, hardware-backed biometric app lock, and chaos/X-ray inspector. |
+<p>
+  <a href="https://apps.apple.com/app/id6773256954"><img src="https://img.shields.io/badge/App_Store-LAM_Film_Camera-111827?style=flat-square&logo=apple&logoColor=white" alt="LAM on the App Store" /></a>
+  <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam"><img src="https://img.shields.io/badge/Google_Play-LAM_Film_Camera-166534?style=flat-square&logo=google-play&logoColor=white" alt="LAM on Google Play" /></a>
+  <a href="https://brewkits.dev/lam/"><img src="https://img.shields.io/badge/Interactive_Simulator-brewkits.dev%2Flam-B45309?style=flat-square" alt="LAM Interactive WebGL Film Simulator" /></a>
+  <a href="https://brewkits.dev/lam/guides/"><img src="https://img.shields.io/badge/Field_Guides-brewkits.dev%2Flam%2Fguides-1F2937?style=flat-square" alt="LAM Film Photography Guides" /></a>
+</p>
 
 ---
 
-## Production Flagship: LAM – Film Camera
+## Quality Gates & Security Governance
 
-Our architectural stack is proven in production. **LAM** is a commercial analog film camera app built on top of `kmp-visionx` and `kmp-zerocopy`.
-
-- **Sustained 60 FPS Viewfinder:** Real-time sensor stream rendered via native GPU surfaces without frame drop or thermal throttling.
-- **Shared Compose UI:** 100% of the vintage camera tactile interface, dials, and haptics shared across platforms.
-- **28-Locale Localization:** Comprehensive in-app and store internationalization across Asian, Western, and MENA markets ([brewkits.dev/lam](https://brewkits.dev/lam/)).
-- **Independent Native Pipelines:** Android Camera2 hardware level 3 + iOS AVFoundation Pro-stream integration.
+- **Binary & Supply-Chain Discipline** — Public Kotlin APIs are locked via explicit-API mode and Binary Compatibility Validator (`apiCheck` / `checkKotlinAbi`), scanned continuously with CodeQL, and accompanied by CycloneDX SBOM generation where applicable.
+- **Evidence-Only Claims** — Performance figures and platform guarantees are published only alongside reproducible tests or hardware measurements.
+- **Responsible Disclosure** — Report security vulnerabilities privately per **[brewkits.dev/security](https://brewkits.dev/security)** or via [datacenter111@gmail.com](mailto:datacenter111@gmail.com).
 
 <div align="center">
-  <br />
-  <a href="https://apps.apple.com/app/id6773256954">
-    <img src="https://img.shields.io/badge/App_Store-LAM_Film_Camera-000000?style=flat-square&logo=apple&logoColor=white" alt="LAM on iOS App Store" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam">
-    <img src="https://img.shields.io/badge/Google_Play-LAM_Film_Camera-34A853?style=flat-square&logo=google-play&logoColor=white" alt="LAM on Google Play" />
-  </a>
-  <br />
-</div>
-
----
-
-## Engineering Standards & Contribution Quality Gates
-
-We enforce strict quality gates across all modules:
-- **Test Execution:** Automated test verification via AGP 9 KMP toolchain:
-  ```bash
-  # Run shared and host unit tests
-  ./gradlew testAndroidHostTest test
-
-  # Run Tier-3 zero-copy JNI regression net
-  ./gradlew :kmp-zerocopy:connectedAndroidDeviceTest
-  ```
-- **Coverage Discipline:** Committed Kover regression floors enforced across all 13 SDK modules and shared app logic.
-- **Static Quality:** Clean Detekt inspection required on all merge requests (`./gradlew detekt`).
-- **Memory Safety:** Scoped native pointers with atomic reference counting. No unbounded static collection leaks.
-
----
-
-<div align="center">
-  <sub>Designed & Maintained with Precision by <b>BrewKits Engineering</b></sub>
-  <br />
-  <sub>&copy; 2026 BrewKits. Open-source under Apache License 2.0 & MIT.</sub>
+  <sub>&copy; 2026 <b>BrewKits</b> &nbsp;·&nbsp; Crafted for deterministic, high-performance mobile engineering.</sub>
 </div>
