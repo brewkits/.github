@@ -65,9 +65,9 @@ High-throughput camera, rendering, and zero-copy data pipelines eliminating the 
 
 | Repository | Platform | Architecture & Technical Highlights |
 | :--- | :--- | :--- |
-| **[`kmp-visionx`](https://github.com/vietnguyentuan2019/KMP-VisionX)** | KMP (Android, iOS, macOS) | **VisionX HyperFlow Engine™**: Dual native camera pipelines (Camera2 / AVFoundation) unified under Compose Multiplatform with manual ISO, shutter, tactile dials, and 60 FPS real-time processing. |
-| **[`kmp-zerocopy`](https://github.com/vietnguyentuan2019/KMP-VisionX)** | KMP & C++ / JNI | **Direct Hardware Buffer Bridge**: Direct DMA pointer mapping (`NativeBuffer`), sub-microsecond frame access, and zero CPU `memcpy` to keep memory bandwidth at ~0 MB/s CPU under continuous ML load. |
-| **[`hyper_render`](https://github.com/brewkits/hyper_render)** | Flutter & Dart | **Single-RenderObject Layout Engine**: Renders HTML, Markdown, and Quill Delta in a single unified `RenderObject`. Full support for CSS float, flexbox, grid, CJK Ruby/furigana, and cross-document selection. |
+| **`kmp-visionx`** *(Commercial SDK · [brewkits.dev](https://brewkits.dev))* | KMP (Android, iOS) | **VisionX HyperFlow Engine™**: Dual native camera pipelines (Camera2 / AVFoundation) unified under Compose Multiplatform with manual ISO, shutter, tactile dials, and 60 FPS real-time processing. |
+| **`kmp-zerocopy`** *(Commercial SDK · [brewkits.dev](https://brewkits.dev))* | KMP & C++ / JNI | **Direct Hardware Buffer Bridge**: Direct DMA pointer mapping (`NativeBuffer`), sub-microsecond frame access, and zero CPU `memcpy` to keep memory bandwidth at ~0 MB/s CPU under continuous ML load. |
+| **[`hyper_render`](https://github.com/brewkits/hyper_render)** | Flutter & Dart | **Single-RenderObject Layout Engine**: Renders HTML, Markdown, and Quill Delta in one `RenderObject`. CSS float, flexbox, grid, CJK Ruby/furigana, crash-free selection, real-time AI/LLM token streaming, XSS-safe defaults, and 1-line `flutter_html` migration. |
 
 #### 2. OS Scheduling & Background Execution
 Industrial background task runners adhering to modern Android WorkManager & iOS BGTaskScheduler OS execution constraints.
@@ -75,16 +75,17 @@ Industrial background task runners adhering to modern Android WorkManager & iOS 
 | Repository | Platform | Architecture & Technical Highlights |
 | :--- | :--- | :--- |
 | **[`native_workmanager`](https://github.com/brewkits/native_workmanager)** | Flutter | **Zero-Overhead Background Task Chains**: Harnesses pure Kotlin `CoroutineWorker` on Android and Swift `BGProcessingTask` on iOS with zero Dart VM boot latency for unchained performance. |
-| **[`kmpworkmanager`](https://github.com/brewkits/kmpworkmanager)** | Kotlin Multiplatform | **Unified Multiplatform Job Scheduler**: Orchestrates one-off, periodic, exact, and chained background jobs with advanced constraints, structured logging, and event-driven completion. |
+| **[`kmpworkmanager`](https://github.com/brewkits/kmpworkmanager)** | Kotlin Multiplatform | **Unified Multiplatform Job Scheduler**: Orchestrates one-off, periodic, exact, and crash-resilient task chains across Android `WorkManager` & iOS `BGTaskScheduler` with KSP codegen, zero-Ktor core, and optional Ktor 3 HTTP workers. |
 
 #### 3. Enterprise Infrastructure & Reliability
 Deterministic state synchronization, multiplatform permissions, and high-frequency event routing.
 
 | Repository | Platform | Architecture & Technical Highlights |
 | :--- | :--- | :--- |
-| **[`Grant`](https://github.com/brewkits/Grant)** | Kotlin Multiplatform | **ViewModel-First Permissions**: Clean permission orchestration without Fragment/Activity bindings. Ready for Compose Multiplatform; completely resolves Android dead clicks and iOS deadlocks. |
-| **[`KRelay`](https://github.com/brewkits/KRelay)** | Kotlin Multiplatform | **Rotation-Safe Event Relay**: Dispatches Toasts, Navigation, and System Events from shared KMP ViewModels to Android & iOS. Zero memory leaks, survives screen orientation changes. |
-| **[`flutter_debounce_throttle`](https://github.com/brewkits/flutter_debounce_throttle)** | Flutter & Dart | **Enterprise Rate Limiter**: Precision debounce and throttle engine with Redis-style rate-limiting semantics, zero dependencies, and over 360+ verified test cases. |
+| **[`Grant`](https://github.com/brewkits/Grant)** | KMP (Android, iOS, Web/Wasm) | **ViewModel-First Permissions**: Type-safe permission orchestration with zero Activity/Fragment bindings, process-death recovery, iOS `Info.plist` crash guard, opt-in iOS framework isolation (zero phantom plist keys), and Compose Material 3 dialogs. |
+| **[`KRelay`](https://github.com/brewkits/KRelay)** | KMP (Android, iOS, JVM, Wasm) | **Rotation-Safe Native Interop Relay**: Dispatches UI commands (Toasts, Navigation, Biometrics, StoreKit) from shared ViewModels via a WeakReference registry and sticky priority queue — zero memory leaks, zero dependencies. |
+| **[`flutter_debounce_throttle`](https://github.com/brewkits/flutter_debounce_throttle)** | Flutter & Dart | **Honest Traffic & Concurrency Limiter**: Lifecycle-safe debounce, throttle, Token Bucket rate limiting, and async concurrency control with explicit `Executed`/`Dropped` results, Hooks & Riverpod packages, Redis server store, and 570+ verified tests. |
+| **[`kmp-enterprise-template`](https://github.com/brewkits/kmp-enterprise-template)** | KMP (Android & iOS) | **Modular KMP Starter Architecture**: Shared Compose UI, enforced `api`/`impl` module boundaries, MVI, hardened Ktor (token refresh, circuit breaker, cert pinning), SQLCipher, hardware-backed biometric app lock, and chaos/X-ray inspector. |
 
 ---
 
@@ -94,7 +95,7 @@ Our architectural stack is proven in production. **LAM** is a commercial analog 
 
 - **Sustained 60 FPS Viewfinder:** Real-time sensor stream rendered via native GPU surfaces without frame drop or thermal throttling.
 - **Shared Compose UI:** 100% of the vintage camera tactile interface, dials, and haptics shared across platforms.
-- **16-Locale Localization:** Comprehensive internationalization across Asian and Western markets.
+- **28-Locale Localization:** Comprehensive in-app and store internationalization across Asian, Western, and MENA markets ([brewkits.dev/lam](https://brewkits.dev/lam/)).
 - **Independent Native Pipelines:** Android Camera2 hardware level 3 + iOS AVFoundation Pro-stream integration.
 
 <div align="center">
