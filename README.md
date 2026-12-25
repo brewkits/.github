@@ -12,11 +12,11 @@
 
   <br />
 
-  [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin_Multiplatform-2.0+-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-  [![Android Native](https://img.shields.io/badge/Android-Camera2_%2F_Vulkan-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
-  [![iOS Native](https://img.shields.io/badge/iOS-AVFoundation_%2F_Metal-000000?style=for-the-badge&logo=apple&logoColor=white)](https://developer.apple.com)
-  [![Flutter](https://img.shields.io/badge/Flutter-Cross_Platform-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-  [![License](https://img.shields.io/badge/License-Apache_2.0_%2F_MIT-F59E0B?style=for-the-badge)](https://www.apache.org/licenses/LICENSE-2.0)
+  [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin_Multiplatform-2.0+-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+  [![Android Native](https://img.shields.io/badge/Android-Camera2_%2F_Vulkan-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
+  [![iOS Native](https://img.shields.io/badge/iOS-AVFoundation_%2F_Metal-000000?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com)
+  [![Flutter](https://img.shields.io/badge/Flutter-Cross_Platform-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+  [![License](https://img.shields.io/badge/License-Apache_2.0_%2F_MIT-F59E0B?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
 
   <br />
 
@@ -26,7 +26,7 @@
 
 ---
 
-### &bull; Engineering Manifesto
+## Engineering Manifesto
 
 At **BrewKits**, we build mission-critical mobile infrastructure. We reject fragile abstraction wrappers, unbounded memory allocations, and inefficient platform-channel roundtrips.
 
@@ -37,7 +37,7 @@ Every engine in our ecosystem is governed by three industrial rules:
 
 ---
 
-### &bull; Architectural Blueprint
+## Architectural Blueprint
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/brewkits/.github/main/assets/brewkits-architecture-matrix.png" alt="BrewKits Mobile Architecture Matrix" width="90%" />
@@ -58,7 +58,7 @@ Every engine in our ecosystem is governed by three industrial rules:
 
 ---
 
-### &bull; Core Ecosystem
+## Core Ecosystem
 
 #### 1. High-Performance Vision & Graphics Engines
 High-throughput camera, rendering, and zero-copy data pipelines eliminating the cross-platform framework tax.
@@ -89,7 +89,7 @@ Deterministic state synchronization, multiplatform permissions, and high-frequen
 
 ---
 
-### &bull; Production Flagship: LAM – Film Camera
+## Production Flagship: LAM – Film Camera
 
 Our architectural stack is proven in production. **LAM** is a commercial analog film camera app built on top of `kmp-visionx` and `kmp-zerocopy`.
 
@@ -101,18 +101,18 @@ Our architectural stack is proven in production. **LAM** is a commercial analog 
 <div align="center">
   <br />
   <a href="https://apps.apple.com/app/id6773256954">
-    <img src="https://img.shields.io/badge/App_Store-LAM_Film_Camera-000000?style=for-the-badge&logo=apple&logoColor=white" alt="LAM on iOS App Store" />
+    <img src="https://img.shields.io/badge/App_Store-LAM_Film_Camera-000000?style=flat-square&logo=apple&logoColor=white" alt="LAM on iOS App Store" />
   </a>
   &nbsp;&nbsp;
   <a href="https://play.google.com/store/apps/details?id=dev.brewkits.lam">
-    <img src="https://img.shields.io/badge/Google_Play-LAM_Film_Camera-34A853?style=for-the-badge&logo=google-play&logoColor=white" alt="LAM on Google Play" />
+    <img src="https://img.shields.io/badge/Google_Play-LAM_Film_Camera-34A853?style=flat-square&logo=google-play&logoColor=white" alt="LAM on Google Play" />
   </a>
   <br />
 </div>
 
 ---
 
-### &bull; Engineering Standards & Contribution Quality Gates
+## Engineering Standards & Contribution Quality Gates
 
 We enforce strict quality gates across all modules:
 - **Test Execution:** Automated test verification via AGP 9 KMP toolchain:
