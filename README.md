@@ -39,10 +39,6 @@ Every engine in our ecosystem is governed by three industrial rules:
 
 ## Architectural Blueprint
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/brewkits/.github/main/assets/brewkits-architecture-matrix.png" alt="BrewKits Mobile Architecture Matrix" width="90%" />
-</div>
-
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        COMPOSE MULTIPLATFORM UI                         │
